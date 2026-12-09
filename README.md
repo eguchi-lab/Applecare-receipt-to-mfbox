@@ -41,6 +41,11 @@ from:payments-noreply@google.com subject:"Google Workspace:" subject:"の請求�
 添付された請求書PDFを原本証憑としてそのまま保存・転送し、メール本文はPDF化しません。PDF添付がない場合はエラーにし、処理済みラベルを付けません。
 過去分も処理したい場合は、このルールの検索期間を一時的に広げてください。
 
+### Microsoft 請求書
+
+差出人が `microsoft-noreply@microsoft.com`、件名が `Microsoft 請求書 <請求書番号> の準備ができました` のメールを、過去30日分から検索します。
+添付の請求書PDFをGoogle Driveに保存し、設定に従ってクラウドBoxへ転送します。PDF添付がない場合はエラーとして記録します。
+
 ### OpenAI ChatGPT
 
 ```text

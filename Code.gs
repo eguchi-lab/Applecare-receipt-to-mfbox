@@ -85,6 +85,22 @@ const CONFIG = {
       },
       skipReason: 'Google Workspace請求書ではありません',
     },
+    // Microsoft の準備完了通知には請求書原本が添付されるため、添付PDFを保存・転送する。
+    {
+      name: 'Microsoft invoice',
+      searchQuery:
+        'from:microsoft-noreply@microsoft.com subject:"Microsoft 請求書" subject:"の準備ができました" newer_than:30d -label:mf-box-sent -label:mf-box-skip',
+      fileNamePrefix: 'Microsoft_Invoice',
+      amountCurrency: 'yen',
+      source: 'pdfAttachment',
+      matches: function (message) {
+        return (
+          /^(?:microsoft-noreply@microsoft\.com|[^<>]*<microsoft-noreply@microsoft\.com>)$/i.test(message.getFrom().trim()) &&
+          /^Microsoft 請求書 [A-Za-z0-9-]+ の準備ができました$/.test(message.getSubject())
+        );
+      },
+      skipReason: 'Microsoft請求書の準備完了通知ではありません',
+    },
     // OpenAI の経費精算用ChatGPT請求書はPDF添付があるため、
     // 案内本文をPDF化せず、添付PDFを原本証憑として保存・転送する。
     // 添付名が「attachment」でも、application/pdf のContent-Typeで検出する。
